@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Sushant</title>
+
+<!-- Handwriting-style font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(#0a0a0a, #1a1a1a);
+  color: white;
+  font-family: 'Dancing Script', cursive;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Password screen */
+#lockScreen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+input {
+  padding: 10px 15px;
+  font-size: 18px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  margin-top: 15px;
+  text-align: center;
+}
+
+button {
+  margin-top: 15px;
+  padding: 8px 20px;
+  font-size: 18px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Main content */
+#content {
+  display: none;
+  padding-top: 100px;
+}
+
+h1 {
+  font-size: 44px;
+}
+
+p {
+  font-size: 22px;
+  width: 70%;
+  margin: auto;
+  line-height: 1.9;
+}
+
+/* Roman date fade-in */
+.date {
+  font-size: 18px;
+  opacity: 0;
+  animation: fadeIn 4s ease forwards;
+  animation-delay: 3s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  color: red;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    bottom: -10px;
+    opacity: 1;
+  }
+  100% {
+    bottom: 100%;
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+  <h1>🎀 Enter the password 🎀</h1>
+  <input type="password" id="pass" placeholder="Hint: what I call you">
+  <button onclick="unlock()">Enter</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="content">
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Happy Birthday, Sushant 🎂</h1>
+
+<p>
+  This page exists because you exist.<br><br>
+
+  Somewhere between all the noise of the world,  
+  you became my calm, my chaos, my comfort.<br><br>
+
+  Thank you for being there with me always —  
+  for holding me on days I couldn’t hold myself.<br><br>
+
+  I love you. More than words. More than days.<br><br>
+
+  <span class="date">
+    XXV • XII • MCMXCVII
+  </span><br><br>
+
+  Stay annoying. Stay mine.<br><br>
+
+  — <i>from Shree</i>
+</p>
+
+</div>
+
+<!-- Scripts -->
+<script>
+function unlock() {
+  const password = document.getElementById("pass").value;
+  if (password === "POOKIE") {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    for (let i = 0; i < 30; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+    }
+  } else {
+    alert("Wrong password 🎀");
+  }
+}
+</script>
+
+</body>
+  </html>
